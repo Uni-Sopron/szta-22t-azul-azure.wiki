@@ -25,35 +25,6 @@ A "coverage" badge az adott repó lefedettségét jelenti, a "branches" rész pe
 
 A gradle a maventől eltérően nem központi report deployt használ, tehát a generált html alapú reportok elszórva találhatók csak meg. A gradle-ben született erre egy script, ami fordítás során ezeket az elszórt teszt reportokat egyesíti egy mappában.
 
-`
-tasks.register<Copy>("collectJacoco") {
-    dependsOn("jacocoTestReport")
-    from(layout.buildDirectory.dir("reports/jacoco/test/html"))
-    include("*")
-    include("/**")
-    into(layout.buildDirectory.dir("doc/jacoco"))
-}
-tasks.register<Copy>("collectPMD") {
-    from(layout.buildDirectory.dir("reports/pmd"))
-    include("*")
-    include("/**")
-    into(layout.buildDirectory.dir("doc/pmd"))
-}
-tasks.register<Copy>("collectJavadoc") {
-    dependsOn("aggregateJavadoc")
-    from(layout.buildDirectory.dir("docs/aggregateJavadoc"))
-    include("*")
-    include("/**")
-    into(layout.buildDirectory.dir("doc/javadoc"))
-}
-
-tasks.build {
-    finalizedBy("collectPMD")
-    finalizedBy("collectJacoco")
-    finalizedBy("collectJavadoc")
-}
-`
-
 Ennek hatására az `app/build/doc` mappában találhatóak a fordítás utáni generált reportok.
 
 A `Collect documentations (Javadoc, PMD, coverage)` nevű folyamat ezt a mappát helyezi ki github pagesre abban az esetben, ha az adott workflow futás a main branch push eseményére következett be. (Nyilván nincs minden egyes branchra külön github pages)
